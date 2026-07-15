@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lotería CDMX 🎴
 
-## Getting Started
+Una web colorida estilo cartoon para explorar **189 lugares de la Ciudad de México** (comida, cultura, compras y entretenimiento) como si fueran cartas de lotería.
 
-First, run the development server:
+## Qué puedes hacer
+
+- **🎴 Sácame una carta** — elige una categoría (o "Sorpréndeme") y la ruleta baraja la ciudad y te revela un lugar al azar, con confetti incluido.
+- **🗓️ Plan del día** — genera un itinerario completo: desayuno ☕, cultura 🏛️, comida fuerte 🌮, compras 🛍️ y algo para cerrar la noche 🎉. Puedes re-tirar cada parada con 🎲 o copiar el plan con enlaces a Google Maps.
+- **🔍 Explorador** — busca (sin preocuparte por acentos), filtra por categoría o por estado (pendientes, visitados, favoritos).
+- **✅ Pasaporte chilango** — marca los lugares que ya visitaste (se guardan en tu navegador con localStorage), junta insignias y ve tu progreso por categoría.
+- **⭐ Favoritos** — guarda los lugares que no te quieres perder.
+
+## Correr el proyecto
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Next.js 16](https://nextjs.org) (App Router) + TypeScript
+- Tailwind CSS v4 (tokens de diseño en `src/app/globals.css`)
+- `canvas-confetti` para las celebraciones
+- Tipografías: Lilita One + Baloo 2 vía `next/font`
 
-## Learn More
+## Datos
 
-To learn more about Next.js, take a look at the following resources:
+Los lugares viven en `src/data/lugares.ts`, generado a partir de `../lugares.txt`. Cada lugar tiene `id`, `titulo`, `texto`, `url` (Google Maps), `etiqueta` y `direccion`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El progreso del usuario se guarda en localStorage bajo las claves `cdmx:visitados`, `cdmx:favoritos` y `cdmx:plan`.
